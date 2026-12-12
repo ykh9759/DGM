@@ -23,12 +23,10 @@ WORKDIR /home/react
 RUN ["/bin/bash", "-c", "echo alias ll=\"'ls -l'\" >> /etc/bash.bashrc"]
 
 #sudo권한 부여
-RUN ["/bin/bash", "-c", "echo 'vue ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers"]
+RUN ["/bin/bash", "-c", "echo 'react ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers"]
 
 #소유주 및 그룹 변경
 RUN chown -R react:react /home/react
-
-RUN npm install -g @react/cli
 
 #nginx 설정파일 심볼릭링크 설정
 RUN ln -s /etc/nginx/sites-available/react.vhost.conf /etc/nginx/sites-enabled/vhost.conf

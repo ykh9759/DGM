@@ -20,7 +20,7 @@ RUN ln -s /usr/bin/python3 /usr/bin/python
 RUN ["/bin/bash", "-c", "echo alias ll=\"'ls -l'\" >> /etc/bash.bashrc"]
 
 #sudo권한 부여
-RUN ["/bin/bash", "-c", "echo 'django ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers"]
+RUN ["/bin/bash", "-c", "echo 'donggeun ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers"]
 
 # 가상환경 생성
 RUN python -m venv /opt/venv
@@ -28,16 +28,15 @@ RUN python -m venv /opt/venv
 # 이후 모든 python/pip 명령어가 가상환경 것을 쓰도록 PATH 설정
 ENV PATH="/opt/venv/bin:$PATH"
 
-RUN useradd -m doggeun
-WORKDIR /home/doggeun
+RUN useradd -m donggeun
+WORKDIR /home/donggeun
 
 #소유주 및 그룹 변경
-RUN chown -R doggeun:doggeun /home/doggeun
+RUN chown -R donggeun:donggeun /home/donggeun
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 RUN pip install django
-RUN django-admin startproject doggeun .
 
 CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
 

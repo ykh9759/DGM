@@ -1,43 +1,42 @@
 services:
-    front_img:
-            container_name: DGM_Front
-            build: 
-                context: ./file
-                dockerfile: React.Dockerfile
-            volumes:
-                - ./react:/home/react
-                - ./nginx/sites-available:/etc/nginx/sites-available
-            ports:
-                - "80:80"
-                - "5173:5173"
-            command: /sbin/init
-            user: 0:0
-            environment:
-                TZ: Asia/Seoul
-            networks:
-                server_net:
-                    ipv4_address: "172.19.0.10"
-    back_img:
-        container_name: DGM_back
-        build: 
-            context: ./file
-            dockerfile: Django.Dockerfile
-        volumes:
-            - ./django:/home/django
-        ports:
-            - "8080:8080"
-        command: /sbin/init
-        user: 0:0
-        environment:
-            TZ: Asia/Seoul
-        networks:
-            server_net:
-                ipv4_address: "172.19.0.20"
+  front_img:
+    container_name: DGM_front
+    build: 
+      context: ./file
+      dockerfile: React.Dockerfile
+    volumes:
+      - ../react:/home/react
+      - ./nginx/sites-available:/etc/nginx/sites-available
+    ports:
+      - "80:80"
+      - "5173:5173"
+    user: 0:0
+    environment:
+      TZ: Asia/Seoul
+    networks:
+      server_net:
+        ipv4_address: "172.19.0.10"
+
+  back_img:
+    container_name: DGM_back
+    build: 
+      context: ./file
+      dockerfile: Django.Dockerfile
+    volumes:
+      - ../django:/home/donggeun
+    ports:
+      - "8080:8000"
+    user: 0:0
+    environment:
+      TZ: Asia/Seoul
+    networks:
+      server_net:
+        ipv4_address: "172.19.0.20"
 
 networks:
-    server_net:
-        driver: bridge
-        ipam:
-            driver: default
-            config:
-                - subnet: "172.19.0.0/16"          
+  server_net:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: "172.19.0.0/16"
